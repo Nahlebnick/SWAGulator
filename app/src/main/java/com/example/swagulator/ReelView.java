@@ -1,4 +1,4 @@
-package com.example.swagulator;   // <- свой package
+package com.example.swagulator;   
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -14,7 +14,7 @@ import android.view.animation.PathInterpolator;
 /** Один барабан: вертикальная лента символов, которая прокручивается и плавно тормозит. */
 public class ReelView extends View {
 
-    private static final float OVERSHOOT = 0.14f;   // на сколько барабан «проскакивает» и возвращается
+    private static final float OVERSHOOT = 0.14f;  
 
     private final String[] symbols;
     private final int[] colors;
@@ -23,7 +23,7 @@ public class ReelView extends View {
     private final float density;
 
     private float pos;        // положение ленты в символах (целое = символ ровно по центру)
-    private float speed;      // скорость в символах за кадр, нужна для размытия
+    private float speed;      // скорость в символах за кадр
     private ValueAnimator anim;
 
     public ReelView(Context context, String[] symbols, int[] colors, int startIndex) {
@@ -55,7 +55,7 @@ public class ReelView extends View {
 
         ValueAnimator main = ValueAnimator.ofFloat(pos, end + OVERSHOOT);
         main.setDuration(durationMs);
-        main.setInterpolator(new PathInterpolator(0.3f, 0f, 0.1f, 1f));   // разгон, потом долгое торможение
+        main.setInterpolator(new PathInterpolator(0.3f, 0f, 0.1f, 1f));   
         main.addUpdateListener(a -> setPosition((Float) a.getAnimatedValue()));
         main.addListener(new AnimatorListenerAdapter() {
             private boolean canceled = false;
@@ -68,7 +68,6 @@ public class ReelView extends View {
             @Override
             public void onAnimationEnd(Animator a) {
                 if (canceled) return;
-                // короткий «отскок» назад на ровную позицию
                 ValueAnimator settle = ValueAnimator.ofFloat(end + OVERSHOOT, end);
                 settle.setDuration(200);
                 settle.addUpdateListener(v -> setPosition((Float) v.getAnimatedValue()));
@@ -115,7 +114,7 @@ public class ReelView extends View {
         float cy = h / 2f;
         float baseSize = Math.min(cell * 0.78f, w * 0.7f);
         int n = symbols.length;
-        float stretch = 1f + Math.min(0.9f, speed * 1.6f);   // на скорости символы вытягиваются
+        float stretch = 1f + Math.min(0.9f, speed * 1.6f);   
         float blurAlpha = 1f - Math.min(0.35f, speed * 0.8f);
 
         int kMin = (int) Math.floor(pos - 1.6f);
@@ -126,7 +125,7 @@ public class ReelView extends View {
             float y = cy + d * cell;
             int idx = mod(k, n);
 
-            text.setTextSize(baseSize * (1f - 0.3f * ad));          // дальние символы меньше
+            text.setTextSize(baseSize * (1f - 0.3f * ad));          
             text.setColor(colors[idx]);
             text.setAlpha((int) (255 * (1f - 0.55f * ad) * blurAlpha));
             Paint.FontMetrics fm = text.getFontMetrics();
@@ -138,7 +137,6 @@ public class ReelView extends View {
             canvas.restore();
         }
 
-        // затемнение сверху и снизу - эффект цилиндра
         float inset = 1.5f * density;
         float band = h * 0.34f;
         shade.setShader(new LinearGradient(0, 0, 0, band, 0xFF0A0612, 0x000A0612, Shader.TileMode.CLAMP));
