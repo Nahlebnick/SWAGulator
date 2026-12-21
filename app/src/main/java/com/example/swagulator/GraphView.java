@@ -1,4 +1,4 @@
-package com.example.swagulator;   // <- свой package
+package com.example.swagulator;  
 
 import android.content.Context;
 import android.graphics.Canvas;
@@ -58,7 +58,7 @@ public class GraphView extends View {
         line.setStrokeWidth(10f);
         line.setStrokeCap(Paint.Cap.ROUND);
         line.setShadowLayer(16f, 0f, 0f, 0xFFFF2BD6);   // неоновое свечение
-        setLayerType(LAYER_TYPE_SOFTWARE, null);         // нужно для свечения
+        setLayerType(LAYER_TYPE_SOFTWARE, null);         
 
         dot.setColor(0xFFF5FF3B);
         dotRing.setColor(0xFF0A0612);
@@ -218,8 +218,8 @@ public class GraphView extends View {
                 float left = px - boxW / 2f;
                 float edge = 4f * density;
                 left = Math.max(edge, Math.min(left, w - boxW - edge));
-                float top = py - 16f * density - boxH;       // над точкой
-                if (top < edge) top = py + 16f * density;    // не влезает - рисуем под ней
+                float top = py - 16f * density - boxH;       
+                if (top < edge) top = py + 16f * density;    
 
                 rect.set(left, top, left + boxW, top + boxH);
                 canvas.drawRoundRect(rect, 6f * density, 6f * density, labelBg);
