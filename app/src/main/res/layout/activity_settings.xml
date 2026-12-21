@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="НАСТРОЙКИ"
+        android:textColor="@color/cyan"
+        android:textSize="24sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="График"
+        android:textColor="@color/pink_soft"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+    <CheckBox
+        android:id="@+id/cbGrid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:buttonTint="@color/pink"
+        android:minHeight="48dp"
+        android:text="Показывать сетку"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" />
+    <CheckBox
+        android:id="@+id/cbLabels"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:buttonTint="@color/pink"
+        android:minHeight="48dp"
+        android:text="Показывать подписи делений"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Цвет прямой"
+        android:textColor="@color/pink_soft"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+    <RadioGroup
+        android:id="@+id/rgColor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <RadioButton
+            android:id="@+id/rbPink"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/pink"
+            android:minHeight="48dp"
+            android:text="Розовый"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+        <RadioButton
+            android:id="@+id/rbCyan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/pink"
+            android:minHeight="48dp"
+            android:text="Голубой"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+        <RadioButton
+            android:id="@+id/rbYellow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:buttonTint="@color/pink"
+            android:minHeight="48dp"
+            android:text="Жёлтый"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+    </RadioGroup>
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Масштаб клетки"
+        android:textColor="@color/pink_soft"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+    <Spinner
+        android:id="@+id/spScale"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_field"
+        android:minHeight="48dp"
+        android:popupBackground="#160C2A" />
+
+    <Button
+        android:id="@+id/btnBack"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="28dp"
+        android:background="@drawable/bg_key_go"
+        android:text="НАЗАД"
+        android:textColor="@color/bg"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+</LinearLayout>

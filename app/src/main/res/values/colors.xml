@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0A0612</color>
+    <color name="pink">#FF2BD6</color>
+    <color name="pink_soft">#FF5DE0</color>
+    <color name="cyan">#19F0FF</color>
+    <color name="yellow">#F5FF3B</color>
+</resources>
