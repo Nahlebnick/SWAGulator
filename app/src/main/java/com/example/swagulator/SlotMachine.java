@@ -1,4 +1,4 @@
-package com.example.swagulator;   // <- свой package
+package com.example.swagulator;   
 
 import android.content.Context;
 import android.view.View;
